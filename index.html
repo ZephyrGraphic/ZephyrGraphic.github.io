@@ -223,19 +223,23 @@
     <div class="sec-head reveal">
       <h2 data-i18n="aboutTitle">Tentang Saya</h2>
     </div>
-    <p class="about-story reveal" data-i18n="aboutStory">Perjalanan saya dimulai di <strong>SMK Negeri 2 Kota Sukabumi</strong>, menemukan kecintaan pada solusi digital. Dari freelance hingga menjadi instruktur, saya didorong oleh persimpangan antara teknologi dan kreativitas. Saat ini menempuh pendidikan <strong>Sistem Informasi di Universitas Nusa Putra</strong> — sambil membangun aplikasi Android &amp; desktop dan mengelola rilisnya lewat CI/CD.</p>
+    <p class="about-story reveal" data-i18n="aboutStory">Perjalanan saya dimulai di <strong>SMK Negeri 2 Kota Sukabumi</strong>, menemukan kecintaan pada solusi digital. Dari freelance hingga menjadi instruktur, saya didorong oleh persimpangan antara teknologi dan kreativitas. Saat ini menempuh pendidikan <strong>Sistem Informasi di Universitas Nusa Putra</strong> — sambil membangun aplikasi Android &amp; desktop dan mengelola rilisnya lewat CI/CD. Gaya kerja saya <strong>AI-assisted</strong>: saya mengorkestrasi beberapa agen AI sebagai satu tim — merancang, mendelegasikan, me-review, sampai hasil kerja mereka terbit.</p>
     <div class="skill-groups">
       <div class="skill-group reveal">
-        <h3 data-i18n="skillCore">Inti</h3>
-        <div><span class="chip">Next.js</span><span class="chip">React.js</span><span class="chip">TypeScript</span><span class="chip">Kotlin</span><span class="chip">Rust</span><span class="chip">Python</span><span class="chip">Tailwind CSS</span><span class="chip">Node.js</span></div>
+        <h3>AI-Assisted Development</h3>
+        <div><span class="chip" data-i18n="skOrch">Orkestrasi Multi-Agen AI</span><span class="chip">Prompt Engineering</span><span class="chip">AI Pair Programming</span><span class="chip" data-i18n="skPipe">Otomasi Pipeline AI</span><span class="chip" data-i18n="skVid">Pipeline Video &amp; Suara AI</span></div>
       </div>
       <div class="skill-group reveal">
-        <h3 data-i18n="skillCreative">Kreatif</h3>
-        <div><span class="chip" data-i18n="skUx">Desain UI/UX</span><span class="chip" data-i18n="skPack">Kemasan Produk</span><span class="chip" data-i18n="skArt">Seni Digital</span><span class="chip" data-i18n="skVideo">Video &amp; Animasi AI</span></div>
+        <h3>Development</h3>
+        <div><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">Tauri</span><span class="chip">Rust</span><span class="chip">Python</span><span class="chip">Node.js</span></div>
       </div>
       <div class="skill-group reveal">
-        <h3 data-i18n="skillTech">Teknis</h3>
-        <div><span class="chip" data-i18n="skMod">Modding Game</span><span class="chip">Reverse Engineering</span><span class="chip" data-i18n="skAsm">Bahasa Assembly</span><span class="chip">DevOps / CI-CD</span></div>
+        <h3 data-i18n="skG3">DevOps &amp; Rilis</h3>
+        <div><span class="chip">GitHub Actions</span><span class="chip">CI/CD</span><span class="chip" data-i18n="skSigned">Rilis Bertanda Tangan</span><span class="chip">Docker</span><span class="chip">Git</span></div>
+      </div>
+      <div class="skill-group reveal">
+        <h3 data-i18n="skG4">Riset &amp; Keamanan</h3>
+        <div><span class="chip">Reverse Engineering</span><span class="chip" data-i18n="skAsm">Bahasa Assembly</span><span class="chip" data-i18n="skMod">Modding Game</span><span class="chip" data-i18n="skBin">Analisis Biner</span></div>
       </div>
     </div>
   </div>
@@ -337,9 +341,9 @@ const T = {
     statExp:"Tahun Perjalanan", statProj:"Proyek Serius", statApps:"Aplikasi Terbit",
     aboutTitle:"Tentang Saya",
     aboutStory:'Perjalanan saya dimulai di <strong>SMK Negeri 2 Kota Sukabumi</strong>, menemukan kecintaan pada solusi digital. Dari freelance hingga menjadi instruktur, saya didorong oleh persimpangan antara teknologi dan kreativitas. Saat ini menempuh pendidikan <strong>Sistem Informasi di Universitas Nusa Putra</strong> — sambil membangun aplikasi Android & desktop dan mengelola rilisnya lewat CI/CD.',
-    skillCore:"Inti", skillCreative:"Kreatif", skillTech:"Teknis",
-    skUx:"Desain UI/UX", skPack:"Kemasan Produk", skArt:"Seni Digital", skVideo:"Video & Animasi AI",
-    skMod:"Modding Game", skAsm:"Bahasa Assembly",
+    skOrch:"Orkestrasi Multi-Agen AI", skPipe:"Otomasi Pipeline AI", skVid:"Pipeline Video & Suara AI",
+    skG3:"DevOps & Rilis", skSigned:"Rilis Bertanda Tangan",
+    skG4:"Riset & Keamanan", skMod:"Modding Game", skAsm:"Bahasa Assembly", skBin:"Analisis Biner",
     expTitle:"Pengalaman Profesional", eduTitle:"Pendidikan", present:"Sekarang",
     projTitle:"Proyek", projSub:"Proyek yang sedang berjalan, sudah terbit, dan dipakai — tanpa demo.",
     viewAll:"Lihat GitHub Saya →", visit:"Kunjungi →", repo:"Repo GitHub →", closedNote:"Kode tertutup — tersedia sebagai rilis biner.",
@@ -373,10 +377,10 @@ const T = {
     ctaProject:"View Work", ctaContact:"Contact Me",
     statExp:"Years Journey", statProj:"Serious Projects", statApps:"Apps Released",
     aboutTitle:"About Me",
-    aboutStory:'My journey began at <strong>SMK Negeri 2 Kota Sukabumi</strong>, discovering a love for digital solutions. From freelancing to instructing, I am driven by the intersection of tech and creativity. Currently studying <strong>Information Systems at Universitas Nusa Putra</strong> — while building Android & desktop apps and shipping them through CI/CD.',
-    skillCore:"Core", skillCreative:"Creative", skillTech:"Technical",
-    skUx:"UI/UX Design", skPack:"Product Packaging", skArt:"Digital Art", skVideo:"AI Video & Animation",
-    skMod:"Game Modding", skAsm:"Assembly Language",
+    aboutStory:'My journey began at <strong>SMK Negeri 2 Kota Sukabumi</strong>, discovering a love for digital solutions. From freelancing to instructing, I am driven by the intersection of tech and creativity. Currently studying <strong>Information Systems at Universitas Nusa Putra</strong> — while building Android & desktop apps and shipping them through CI/CD. My workflow is <strong>AI-assisted</strong>: I orchestrate multiple AI agents as one team — designing, delegating, and reviewing their work until it ships.',
+    skOrch:"Multi-Agent AI Orchestration", skPipe:"AI Pipeline Automation", skVid:"AI Video & Voice Pipelines",
+    skG3:"DevOps & Release", skSigned:"Signed Releases",
+    skG4:"Research & Security", skMod:"Game Modding", skAsm:"Assembly Language", skBin:"Binary Analysis",
     expTitle:"Professional Experience", eduTitle:"Education", present:"Present",
     projTitle:"Projects", projSub:"Projects that are running, shipped, and in use — no demos.",
     viewAll:"View My GitHub →", visit:"Visit →", repo:"GitHub Repo →", closedNote:"Closed source — shipped as binary releases.",
