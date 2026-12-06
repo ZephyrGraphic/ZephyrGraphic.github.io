@@ -1,19 +1,17 @@
 # ZephyrGraphic.github.io
 
-Website personal / wedding website milik ZephyrGraphic, dipublikasikan lewat GitHub Pages.
+Portfolio developer milik Haikal Hamdani (ZephyrGraphic), dipublikasikan lewat GitHub Pages.
+
+Kunjungi: https://zephyrgraphic.github.io
 
 ## Tentang
 
-Situs statis berbasis HTML — berisi halaman utama, countdown, galeri gambar, dan audio.
-Kunjungi: https://zephyrgraphic.github.io
+Situs statis satu halaman (HTML + CSS inline, tanpa build step) berisi profil, proyek unggulan (Muse Nexus, WEMAC, dan karya web klien), tech stack, dan kontak.
 
-## Struktur
+## Riwayat
 
-- `index.html` — halaman utama
-- `countdown/` — hitung mundur acara
-- `img/` — aset gambar
-- `audio/` — aset audio
+Situs ini sebelumnya adalah website pernikahan "Haikal & Rofiah Wedding". Versi tersebut TIDAK dihapus — tersimpan utuh di branch `wedding-backup` dan bisa dipulihkan kapan pun dari sana.
 
 ## Lisensi
 
-© ZephyrGraphic
+© Haikal Hamdani
