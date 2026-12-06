@@ -1,178 +1,519 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Haikal Hamdani — Software Developer & DevOps Engineer</title>
-<meta name="description" content="Portfolio of Haikal Hamdani — Software Developer & DevOps Engineer from Indonesia. Web (Next.js/TypeScript), Android (Kotlin), Desktop (Tauri/Rust)." />
+<title>Haikal Hamdani — Web Developer & Teknolog Kreatif</title>
+<meta name="description" content="Portfolio M. Z. Haikal Hamdani — Web Developer & Teknolog Kreatif dari Sukabumi, Indonesia. Web, Android, dan desktop: Next.js, Kotlin, Tauri/Rust." />
 <style>
   :root{
-    --bg:#0d1117; --surface:#161b22; --border:#30363d; --text:#f0f6fc; --muted:#8b949e;
-    --blue:#1f6feb; --green:#3fb950; --accent:#58a6ff;
+    --background:#ffffff; --foreground:#4a0410; --primary:#800020; --accent:#64748b;
+    --muted:#64748b; --muted-foreground:#94a3b8; --border:#e2e8f0;
+    --card:#ffffff; --glass:rgba(255,255,255,.82);
+  }
+  html.dark{
+    --background:#0f172a; --foreground:#f8fafc; --primary:#f8fafc; --accent:#94a3b8;
+    --muted:#94a3b8; --muted-foreground:#64748b; --border:#1e293b;
+    --card:#111c33; --glass:rgba(2,6,17,.55);
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.6}
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
-  header{border-bottom:1px solid var(--border);padding:20px 0}
-  header .wrap{display:flex;justify-content:space-between;align-items:center}
-  .logo{font-weight:700;font-size:18px;color:var(--text)}
-  nav a{color:var(--muted);margin-left:22px;font-size:15px}
-  nav a:hover{color:var(--text);text-decoration:none}
-  .hero{padding:84px 0 64px;text-align:center}
-  .hero h1{font-size:48px;line-height:1.15;margin-bottom:14px}
-  .hero .role{font-size:20px;color:var(--accent);font-weight:600;margin-bottom:16px}
-  .hero p{color:var(--muted);max-width:640px;margin:0 auto 30px;font-size:17px}
-  .btn{display:inline-block;padding:11px 22px;border-radius:8px;font-weight:600;font-size:15px;margin:0 6px}
-  .btn-primary{background:var(--blue);color:#fff}
-  .btn-primary:hover{text-decoration:none;background:#388bfd}
-  .btn-ghost{border:1px solid var(--border);color:var(--text)}
-  .btn-ghost:hover{text-decoration:none;border-color:var(--muted)}
-  section{padding:52px 0;border-top:1px solid var(--border)}
-  h2{font-size:27px;margin-bottom:10px}
-  .section-sub{color:var(--muted);margin-bottom:30px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
-  .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px}
-  .card h3{font-size:18px;margin-bottom:8px}
-  .card h3 a{color:var(--text)}
-  .card p{color:var(--muted);font-size:14.5px;margin-bottom:14px}
-  .tags span{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--muted);margin:0 5px 5px 0}
-  .badge{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;border-radius:6px;padding:3px 9px;margin-bottom:12px}
-  .badge-flagship{background:rgba(31,111,235,.18);color:#79b8ff;border:1px solid rgba(31,111,235,.5)}
-  .badge-closed{background:rgba(210,153,34,.15);color:#e3b341;border:1px solid rgba(210,153,34,.45)}
-  .stack-group{margin-bottom:20px}
-  .stack-group h3{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px}
-  .chip{display:inline-block;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:7px 14px;font-size:14px;margin:0 7px 9px 0}
-  .beyond li{margin-bottom:10px;color:var(--muted);list-style:none}
-  .beyond strong{color:var(--text)}
-  footer{border-top:1px solid var(--border);padding:34px 0 44px;text-align:center;color:var(--muted);font-size:14px}
-  @media (max-width:560px){.hero h1{font-size:34px}.hero{padding:56px 0 44px}nav a{margin-left:14px}}
+  html{scroll-behavior:smooth}
+  body{background:var(--background);color:var(--foreground);font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .35s,color .35s}
+  ::selection{background:var(--primary);color:#fff}
+  ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:rgba(100,116,139,.5);border-radius:99px}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:80rem;margin:0 auto;padding:0 1.5rem}
+  .glass{background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .text-galaxy{background:linear-gradient(to right,#800020,#500014,#64748b);-webkit-background-clip:text;background-clip:text;color:transparent}
+  html.dark .text-galaxy{background:linear-gradient(to right,#ff8fa3,#94a3b8);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ---------- Nav ---------- */
+  nav{position:fixed;inset:0 0 auto 0;z-index:50;border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+  nav.scrolled{border-bottom-color:var(--border)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{font-weight:800;letter-spacing:-.02em;font-size:1.15rem}
+  .brand em{font-style:normal;color:var(--primary)}
+  html.dark .brand em{color:#ff8fa3}
+  .nav-links{display:flex;gap:2rem;align-items:center}
+  .nav-links a{font-size:.95rem;font-weight:500;color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:var(--foreground)}
+  .nav-tools{display:flex;gap:.5rem;align-items:center}
+  .tool-btn{border:1px solid var(--border);background:transparent;color:var(--foreground);border-radius:999px;padding:.42rem .9rem;font-size:.82rem;font-weight:600;cursor:pointer;transition:border-color .2s,transform .2s}
+  .tool-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+  @media(max-width:760px){.nav-links{display:none}}
+
+  /* ---------- Social sidebar ---------- */
+  .social-side{position:fixed;left:1.4rem;bottom:0;z-index:40;display:flex;flex-direction:column;align-items:center;gap:1.1rem}
+  .social-side a{color:var(--muted);transition:color .2s,transform .2s;display:block}
+  .social-side a:hover{color:var(--primary);transform:translateY(-3px)}
+  html.dark .social-side a:hover{color:#ff8fa3}
+  .social-side svg{width:20px;height:20px;display:block}
+  .social-side::after{content:"";width:1px;height:90px;background:var(--muted-foreground)}
+  @media(max-width:1100px){.social-side{display:none}}
+
+  /* ---------- Hero ---------- */
+  .hero{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding:9rem 0 5rem;margin-bottom:3rem}
+  .hero-img{position:absolute;bottom:0;height:88vh;width:34vw;z-index:0;pointer-events:none;opacity:0}
+  .hero-img img{width:100%;height:100%;object-fit:contain}
+  .hero-img.right{right:0;animation:slideRight 1s .5s cubic-bezier(.22,1,.36,1) forwards}
+  .hero-img.right img{object-position:right bottom}
+  .hero-img.left{left:0;animation:slideLeft 1s .65s cubic-bezier(.22,1,.36,1) forwards}
+  .hero-img.left img{object-position:left bottom}
+  @keyframes slideRight{from{opacity:0;transform:translateX(100px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes slideLeft{from{opacity:0;transform:translateX(-100px)}to{opacity:1;transform:translateX(0)}}
+  @media(max-width:900px){.hero-img{display:none}}
+  .hero-inner{position:relative;z-index:10}
+  .eyebrow{color:var(--accent);font-weight:500;letter-spacing:.2em;text-transform:uppercase;font-size:.85rem;margin-bottom:1.5rem;animation:fadeUp .6s .2s both}
+  .mask{overflow:hidden}
+  .hero h1{font-size:clamp(3rem,9.5vw,8.5rem);font-weight:800;line-height:.92;letter-spacing:-.045em}
+  .hero h1 .line{display:block;transform:translateY(105%);animation:rise .9s cubic-bezier(.22,1,.36,1) forwards}
+  .hero h1 .line.d2{animation-delay:.18s}
+  @keyframes rise{to{transform:translateY(0)}}
+  .hero-desc{color:var(--muted-foreground);font-size:clamp(1.05rem,2vw,1.45rem);max-width:44rem;line-height:1.55;margin:2.2rem 0 2.8rem;animation:fadeUp 1s .5s both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+  .cta-row{display:flex;gap:2rem;align-items:center;flex-wrap:wrap;animation:fadeUp .8s .65s both}
+  .cta-main{display:flex;align-items:center;gap:1rem;font-size:1.1rem;font-weight:500}
+  .cta-main .circle{width:48px;height:48px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;transition:transform .3s,border-color .3s}
+  .cta-main:hover .circle{transform:scale(1.12);border-color:var(--accent)}
+  .cta-main svg{width:20px;height:20px}
+  .cta-ghost{font-size:1.1rem;font-weight:500;color:var(--muted)}
+  .cta-ghost:hover{color:var(--foreground)}
+  .stats{display:flex;gap:3.2rem;margin-top:4.5rem;flex-wrap:wrap;animation:fadeUp .8s .8s both}
+  .stat b{display:block;font-size:2rem;font-weight:800;letter-spacing:-.03em}
+  .stat span{color:var(--muted);font-size:.9rem}
+
+  /* ---------- Sections ---------- */
+  section.block{padding:5.5rem 0}
+  .sec-head{margin-bottom:3rem}
+  .sec-head h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:800;letter-spacing:-.03em}
+  .sec-head p{color:var(--muted);margin-top:.6rem;max-width:42rem}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  .about-story{font-size:1.13rem;line-height:1.75;color:var(--muted);max-width:52rem}
+  .about-story strong{color:var(--foreground)}
+  .skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.4rem;margin-top:3rem}
+  .skill-group{border:1px solid var(--border);border-radius:.9rem;padding:1.4rem;background:var(--card)}
+  .skill-group h3{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}
+  .chip{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:.28rem .8rem;font-size:.85rem;margin:0 .35rem .5rem 0}
+
+  .timeline{border-left:2px solid var(--border);margin-left:.4rem}
+  .t-item{position:relative;padding:0 0 2.4rem 2.2rem}
+  .t-item::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--primary);border:2px solid var(--background)}
+  html.dark .t-item::before{background:#ff8fa3}
+  .t-item h3{font-size:1.15rem;font-weight:700}
+  .t-item .co{color:var(--primary);font-weight:600;font-size:.95rem}
+  html.dark .t-item .co{color:#ff8fa3}
+  .t-item .period{color:var(--muted-foreground);font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;margin:.15rem 0 .5rem}
+  .t-item p{color:var(--muted);max-width:44rem}
+  .edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem}
+  .edu-card{border:1px solid var(--border);border-radius:.9rem;padding:1.4rem;background:var(--card)}
+  .edu-card h3{font-size:1.05rem}
+  .edu-card .deg{color:var(--muted);margin:.2rem 0 .6rem}
+  .edu-card .st{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--primary);border:1px solid var(--border);padding:.2rem .7rem;border-radius:999px}
+  html.dark .edu-card .st{color:#ff8fa3}
+  .two-col{display:grid;grid-template-columns:1.25fr 1fr;gap:4rem}
+  @media(max-width:900px){.two-col{grid-template-columns:1fr}}
+
+  /* ---------- Projects ---------- */
+  .proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.6rem}
+  .proj{border:1px solid var(--border);border-radius:1rem;overflow:hidden;background:var(--card);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s;display:flex;flex-direction:column}
+  .proj:hover{transform:translateY(-6px);box-shadow:0 18px 40px -18px rgba(74,4,16,.28)}
+  .proj .shot{aspect-ratio:16/10;overflow:hidden;background:#f1f5f9}
+  .proj .shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
+  .proj .shot.cover{background:linear-gradient(120deg,#800020,#500014 55%,#64748b);display:flex;align-items:center;padding:2rem}
+  .cover-inner b{display:block;color:#fff;font-size:clamp(1.7rem,3.4vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+  .cover-inner span{display:block;color:rgba(255,255,255,.82);margin-top:.6rem;font-size:.95rem;letter-spacing:.04em}
+  .proj:hover .shot img{transform:scale(1.045)}
+  .proj .body{padding:1.25rem 1.35rem 1.45rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+  .proj h3{font-size:1.12rem;font-weight:700}
+  .proj p{color:var(--muted);font-size:.93rem;flex:1}
+  .proj .tags span{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.04em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:.14rem .6rem;margin:0 .3rem .3rem 0}
+  .proj .go{font-size:.88rem;font-weight:600;color:var(--primary)}
+  html.dark .proj .go{color:#ff8fa3}
+  .proj.featured{grid-column:span 2}
+  @media(max-width:760px){.proj.featured{grid-column:span 1}}
+  .flag{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:.22rem .65rem;border-radius:.45rem;margin-bottom:.4rem}
+  .flag-new{background:#800020;color:#fff}
+  .flag-closed{background:rgba(100,116,139,.15);color:var(--accent);border:1px solid var(--border)}
+
+  .beyond{border:1px solid var(--border);border-radius:1rem;padding:2rem;background:var(--card);display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  @media(max-width:760px){.beyond{grid-template-columns:1fr}}
+  .beyond h3{font-size:1.2rem;margin-bottom:.4rem}
+  .beyond p{color:var(--muted);font-size:.95rem}
+  .beyond a{color:var(--primary);font-weight:600}
+  html.dark .beyond a{color:#ff8fa3}
+
+  .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:3.5rem}
+  @media(max-width:900px){.contact-grid{grid-template-columns:1fr}}
+  .c-info div{margin-bottom:1.6rem}
+  .c-info h3{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.35rem}
+  .c-info p{font-size:1.05rem}
+  .copy-btn{margin-left:.6rem;border:1px solid var(--border);background:transparent;color:var(--foreground);border-radius:.5rem;padding:.25rem .7rem;font-size:.78rem;font-weight:600;cursor:pointer}
+  .copy-btn:hover{border-color:var(--accent)}
+  form label{display:block;font-size:.85rem;font-weight:600;margin:0 0 .4rem}
+  form input,form textarea{width:100%;border:1px solid var(--border);border-radius:.6rem;background:var(--background);color:var(--foreground);padding:.75rem .9rem;font:inherit;font-size:.95rem;margin-bottom:1.1rem}
+  form input:focus,form textarea:focus{outline:2px solid var(--primary);outline-offset:1px}
+  .submit{background:#800020;color:#fff;border:none;border-radius:.6rem;padding:.85rem 1.8rem;font-size:.98rem;font-weight:700;cursor:pointer;transition:transform .2s,opacity .2s}
+  .submit:hover{transform:translateY(-2px);opacity:.92}
+  footer{border-top:1px solid var(--border);padding:1.8rem 0;text-align:center;color:var(--muted-foreground);font-size:.9rem}
+  footer .heart{color:var(--accent)}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+    .hero h1 .line{transform:none}.hero-img{opacity:1}.reveal{opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
 
-<header>
+<nav id="nav">
   <div class="wrap">
-    <div class="logo">Haikal Hamdani</div>
-    <nav>
-      <a href="#projects">Projects</a>
-      <a href="#stack">Stack</a>
-      <a href="#beyond">Beyond Code</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <a class="brand" href="#top">Haikal<em>.</em></a>
+    <div class="nav-links">
+      <a href="#about" data-i18n="navAbout">Tentang</a>
+      <a href="#experience" data-i18n="navExp">Pengalaman</a>
+      <a href="#projects" data-i18n="navProj">Proyek</a>
+      <a href="#contact" data-i18n="navContact">Kontak</a>
+    </div>
+    <div class="nav-tools">
+      <button class="tool-btn" id="langBtn" aria-label="Switch language">EN</button>
+      <button class="tool-btn" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </div>
+</nav>
+
+<div class="social-side">
+  <a href="https://github.com/ZephyrGraphic" target="_blank" rel="noopener" aria-label="GitHub">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 1.94-.75.4-1.25.7-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.68 5.38-5.24 1.57 1.13.41.81.41 1.63v2.42c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+  </a>
+  <a href="https://www.youtube.com/@Zephyr-7K2" target="_blank" rel="noopener" aria-label="YouTube">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/></svg>
+  </a>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero-img right"><img src="https://ikai-portfolio.vercel.app/hero-left.png" alt="Haikal" /></div>
+  <div class="hero-img left"><img src="https://ikai-portfolio.vercel.app/hero-right.png" alt="" /></div>
+  <div class="wrap hero-inner">
+    <p class="eyebrow" data-i18n="greeting">Halo, saya M. Z. Haikal Hamdani</p>
+    <h1>
+      <span class="mask"><span class="line" data-i18n="headline">Web Developer &amp;</span></span>
+      <span class="mask"><span class="line d2 text-galaxy" data-i18n="headlineHi">Teknolog Kreatif.</span></span>
+    </h1>
+    <p class="hero-desc" data-i18n="heroDesc">Dari mahasiswa Sistem Informasi hingga menciptakan solusi digital — web, Android, dan desktop. Saya memadukan teknologi dan kreativitas untuk memecahkan masalah dunia nyata.</p>
+    <div class="cta-row">
+      <a class="cta-main" href="#projects">
+        <span class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>
+        <span data-i18n="ctaProject">Lihat Karya</span>
+      </a>
+      <a class="cta-ghost" href="#contact" data-i18n="ctaContact">Hubungi Saya</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>5+</b><span data-i18n="statExp">Tahun Perjalanan</span></div>
+      <div class="stat"><b>15+</b><span data-i18n="statProj">Proyek Beragam</span></div>
+      <div class="stat"><b>2</b><span data-i18n="statApps">Aplikasi Terbit</span></div>
+    </div>
   </div>
 </header>
 
-<div class="hero">
+<main>
+<section class="block" id="about">
   <div class="wrap">
-    <h1>Haikal Hamdani</h1>
-    <div class="role">Software Developer &amp; DevOps Engineer</div>
-    <p>Building web platforms, Android apps, and desktop tools from Indonesia — plus the CI/CD automation that builds, signs, and ships them.</p>
-    <a class="btn btn-primary" href="https://github.com/ZephyrGraphic">GitHub Profile</a>
-    <a class="btn btn-ghost" href="#projects">View Projects</a>
-  </div>
-</div>
-
-<section id="about">
-  <div class="wrap">
-    <h2>About</h2>
-    <p class="section-sub">Final-year Information Systems student at Universitas Nusa Putra, working as a developer for clients and my own products.</p>
-    <p style="color:var(--muted)">My current focus is <strong style="color:var(--text)">Muse Nexus</strong>, an Android app that orchestrates multiple Muse.ai accounts, alongside <strong style="color:var(--text)">WEMAC</strong>, a closed-source multi-account AI manager for Android &amp; Windows. On the web side I build digital invitations, company profiles, e-commerce, and information systems — mostly with Next.js and TypeScript — and I automate the whole release path with GitHub Actions.</p>
-  </div>
-</section>
-
-<section id="projects">
-  <div class="wrap">
-    <h2>Featured Projects</h2>
-    <p class="section-sub">Selected work — full list on <a href="https://github.com/ZephyrGraphic?tab=repositories">GitHub</a>.</p>
-    <div class="grid">
-      <div class="card">
-        <div class="badge badge-flagship">Flagship · Open Source</div>
-        <h3><a href="https://github.com/ZephyrGraphic/muse-nexus">Muse Nexus</a></h3>
-        <p>Multi-account AI agent orchestrator for Android: isolated WebView profiles per account, quick switching, group chat with broadcast, relay &amp; pooling modes, and biometric lock.</p>
-        <div class="tags"><span>Kotlin</span><span>Jetpack Compose</span><span>Room</span></div>
+    <div class="sec-head reveal">
+      <h2 data-i18n="aboutTitle">Tentang Saya</h2>
+    </div>
+    <p class="about-story reveal" data-i18n="aboutStory">Perjalanan saya dimulai di <strong>SMK Negeri 2 Kota Sukabumi</strong>, menemukan kecintaan pada solusi digital. Dari freelance hingga menjadi instruktur, saya didorong oleh persimpangan antara teknologi dan kreativitas. Saat ini menempuh pendidikan <strong>Sistem Informasi di Universitas Nusa Putra</strong> — sambil membangun aplikasi Android &amp; desktop dan mengelola rilisnya lewat CI/CD.</p>
+    <div class="skill-groups">
+      <div class="skill-group reveal">
+        <h3 data-i18n="skillCore">Inti</h3>
+        <div><span class="chip">Next.js</span><span class="chip">React.js</span><span class="chip">TypeScript</span><span class="chip">Kotlin</span><span class="chip">Rust</span><span class="chip">Python</span><span class="chip">Tailwind CSS</span><span class="chip">Node.js</span></div>
       </div>
-      <div class="card">
-        <div class="badge badge-closed">Closed Source</div>
-        <h3>WEMAC</h3>
-        <p>WE Manage ACcount — multi-account AI manager for Android &amp; Windows with isolated sessions (DeepSeek, Muse), fail-closed group chat, encrypted backups, WebDAV sync, and signed releases.</p>
-        <div class="tags"><span>Tauri 2</span><span>Rust</span><span>TypeScript</span></div>
+      <div class="skill-group reveal">
+        <h3 data-i18n="skillCreative">Kreatif</h3>
+        <div><span class="chip" data-i18n="skUx">Desain UI/UX</span><span class="chip" data-i18n="skPack">Kemasan Produk</span><span class="chip" data-i18n="skArt">Seni Digital</span><span class="chip" data-i18n="skVideo">Video &amp; Animasi AI</span></div>
       </div>
-      <div class="card">
-        <h3><a href="https://github.com/ZephyrGraphic/siwira">Siwira</a></h3>
-        <p>Mobile-first web app for student entrepreneurs of the Information Systems program.</p>
-        <div class="tags"><span>Next.js</span><span>TypeScript</span></div>
-      </div>
-      <div class="card">
-        <h3><a href="https://github.com/ZephyrGraphic/pustaka-pangkalan">Pustaka Pangkalan</a></h3>
-        <p>Digital library application with catalog and borrowing management.</p>
-        <div class="tags"><span>Next.js</span><span>TypeScript</span></div>
-      </div>
-      <div class="card">
-        <h3><a href="https://github.com/ZephyrGraphic/e-commerce-trendiqueai">E-Commerce TrendiqueAI</a></h3>
-        <p>E-commerce website with product catalog and storefront experience.</p>
-        <div class="tags"><span>Next.js</span><span>TypeScript</span></div>
-      </div>
-      <div class="card">
-        <h3><a href="https://github.com/ZephyrGraphic/undangan-digital">Undangan Digital</a></h3>
-        <p>Digital wedding invitation platform — the flagship of my client invitation work.</p>
-        <div class="tags"><span>Next.js</span><span>Prisma</span></div>
-      </div>
-      <div class="card">
-        <h3><a href="https://github.com/ZephyrGraphic/printing-business">Printing Business</a></h3>
-        <p>Company profile website for Sakinah Grafika printing business.</p>
-        <div class="tags"><span>Next.js</span><span>TypeScript</span></div>
-      </div>
-      <div class="card">
-        <h3><a href="https://github.com/ZephyrGraphic/fixie-bekas">Fixie Bekas</a></h3>
-        <p>Buy &amp; sell marketplace for used fixie bikes.</p>
-        <div class="tags"><span>JavaScript</span></div>
+      <div class="skill-group reveal">
+        <h3 data-i18n="skillTech">Teknis</h3>
+        <div><span class="chip" data-i18n="skMod">Modding Game</span><span class="chip">Reverse Engineering</span><span class="chip" data-i18n="skAsm">Bahasa Assembly</span><span class="chip">DevOps / CI-CD</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="stack">
+<section class="block" id="experience">
   <div class="wrap">
-    <h2>Tech Stack</h2>
-    <p class="section-sub">Tools I reach for, grouped by where they run.</p>
-    <div class="stack-group">
-      <h3>Languages</h3>
-      <span class="chip">TypeScript</span><span class="chip">Kotlin</span><span class="chip">Rust</span><span class="chip">Python</span><span class="chip">JavaScript</span>
+    <div class="sec-head reveal">
+      <h2 data-i18n="expTitle">Pengalaman Profesional</h2>
     </div>
-    <div class="stack-group">
-      <h3>Mobile &amp; Desktop</h3>
-      <span class="chip">Jetpack Compose</span><span class="chip">Android</span><span class="chip">Tauri 2</span><span class="chip">Room</span>
-    </div>
-    <div class="stack-group">
-      <h3>Web</h3>
-      <span class="chip">Next.js</span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Prisma</span><span class="chip">Tailwind CSS</span>
-    </div>
-    <div class="stack-group">
-      <h3>DevOps &amp; Data</h3>
-      <span class="chip">GitHub Actions</span><span class="chip">Docker</span><span class="chip">SQLite</span><span class="chip">Git</span>
+    <div class="two-col">
+      <div class="timeline reveal" id="expList"></div>
+      <div>
+        <h3 style="font-size:1.3rem;margin-bottom:1.6rem" data-i18n="eduTitle">Pendidikan</h3>
+        <div class="edu-grid" id="eduList" style="grid-template-columns:1fr"></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="beyond">
+<section class="block" id="projects">
   <div class="wrap">
-    <h2>Beyond Code</h2>
-    <p class="section-sub">Two long-running creative projects.</p>
-    <ul class="beyond">
-      <li>📺 <strong>Zephyr7K</strong> — Indonesian AI horror short-form channel (PANGGILAN KETIGA, KAMAR PALING UJUNG, YANG MENJAGA JENAZAH): <a href="https://www.youtube.com/@Zephyr-7K2">youtube.com/@Zephyr-7K2</a></li>
-      <li>📖 <strong>GAIA ONLINE</strong> — an original web novel, written chapter by chapter.</li>
-    </ul>
+    <div class="sec-head reveal">
+      <h2 data-i18n="projTitle">Proyek</h2>
+      <p data-i18n="projSub">Dua aplikasi terbaru di baris pertama — sisanya karya web untuk klien, komunitas, dan kelas.</p>
+    </div>
+    <div class="proj-grid" id="projGrid"></div>
+    <p style="margin-top:2.4rem" class="reveal"><a class="cta-ghost" href="https://github.com/ZephyrGraphic" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600" data-i18n="viewAll">Lihat GitHub Saya →</a></p>
   </div>
 </section>
 
-<footer id="contact">
+<section class="block" id="beyond">
   <div class="wrap">
-    <p>GitHub — <a href="https://github.com/ZephyrGraphic">@ZephyrGraphic</a> · YouTube — <a href="https://www.youtube.com/@Zephyr-7K2">@Zephyr-7K2</a></p>
-    <p style="margin-top:8px">© 2026 Haikal Hamdani · Built with plain HTML &amp; CSS, hosted on GitHub Pages</p>
+    <div class="sec-head reveal">
+      <h2 data-i18n="beyondTitle">Di Luar Kode</h2>
+    </div>
+    <div class="beyond reveal">
+      <div>
+        <h3>📺 Zephyr7K</h3>
+        <p data-i18n="beyondZ">Channel horor short-form Indonesia berbasis AI — PANGGILAN KETIGA, KAMAR PALING UJUNG, YANG MENJAGA JENAZAH, ABSEN KE-14.</p>
+        <p style="margin-top:.6rem"><a href="https://www.youtube.com/@Zephyr-7K2" target="_blank" rel="noopener">youtube.com/@Zephyr-7K2</a></p>
+      </div>
+      <div>
+        <h3>📖 GAIA ONLINE</h3>
+        <p data-i18n="beyondG">Novel web orisinal yang ditulis bab demi bab — kultivasi pedang di semesta Marvel.</p>
+      </div>
+    </div>
   </div>
+</section>
+
+<section class="block" id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 data-i18n="contactTitle">Mari Terhubung</h2>
+      <p data-i18n="contactDesc">Butuh web developer, desainer UI/UX, atau mentor teknis? Saya siap berkolaborasi.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="c-info reveal">
+        <div>
+          <h3>Email</h3>
+          <p><span id="emailText">fenrisulfr696@gmail.com</span><button class="copy-btn" id="copyBtn" data-i18n="copyEmail">Salin Email</button></p>
+        </div>
+        <div>
+          <h3 data-i18n="cPhone">Telepon / WhatsApp</h3>
+          <p>+62 815-7462-7052</p>
+        </div>
+        <div>
+          <h3 data-i18n="cLoc">Lokasi</h3>
+          <p>Sukabumi, Jawa Barat, Indonesia</p>
+        </div>
+      </div>
+      <form id="cForm" class="reveal">
+        <label for="fName" data-i18n="fName">Nama</label>
+        <input id="fName" required data-i18n-ph="fNamePh" placeholder="Nama Anda" />
+        <label for="fEmail">Email</label>
+        <input id="fEmail" type="email" required data-i18n-ph="fEmailPh" placeholder="email@contoh.com" />
+        <label for="fMsg" data-i18n="fMsg">Pesan</label>
+        <textarea id="fMsg" rows="5" required data-i18n-ph="fMsgPh" placeholder="Ceritakan ide kolaborasi Anda..."></textarea>
+        <button class="submit" type="submit" data-i18n="fSubmit">Kirim Pesan</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>&copy; 2026 Haikal. <span data-i18n="footMade">Dibuat dengan</span> <span class="heart">♥</span> <span data-i18n="footAnd">dan</span> Ayam Geprek.</p>
 </footer>
 
+<script>
+const V = "https://ikai-portfolio.vercel.app";
+const T = {
+  id: {
+    navAbout:"Tentang", navExp:"Pengalaman", navProj:"Proyek", navContact:"Kontak",
+    greeting:"Halo, saya M. Z. Haikal Hamdani",
+    headline:"Web Developer &", headlineHi:"Teknolog Kreatif.",
+    heroDesc:"Dari mahasiswa Sistem Informasi hingga menciptakan solusi digital — web, Android, dan desktop. Saya memadukan teknologi dan kreativitas untuk memecahkan masalah dunia nyata.",
+    ctaProject:"Lihat Karya", ctaContact:"Hubungi Saya",
+    statExp:"Tahun Perjalanan", statProj:"Proyek Beragam", statApps:"Aplikasi Terbit",
+    aboutTitle:"Tentang Saya",
+    aboutStory:'Perjalanan saya dimulai di <strong>SMK Negeri 2 Kota Sukabumi</strong>, menemukan kecintaan pada solusi digital. Dari freelance hingga menjadi instruktur, saya didorong oleh persimpangan antara teknologi dan kreativitas. Saat ini menempuh pendidikan <strong>Sistem Informasi di Universitas Nusa Putra</strong> — sambil membangun aplikasi Android & desktop dan mengelola rilisnya lewat CI/CD.',
+    skillCore:"Inti", skillCreative:"Kreatif", skillTech:"Teknis",
+    skUx:"Desain UI/UX", skPack:"Kemasan Produk", skArt:"Seni Digital", skVideo:"Video & Animasi AI",
+    skMod:"Modding Game", skAsm:"Bahasa Assembly",
+    expTitle:"Pengalaman Profesional", eduTitle:"Pendidikan", present:"Sekarang",
+    projTitle:"Proyek", projSub:"Dua aplikasi terbaru di baris pertama — sisanya karya web untuk klien, komunitas, dan kelas.",
+    viewAll:"Lihat GitHub Saya →", visit:"Kunjungi →", repo:"Repo GitHub →", closedNote:"Kode tertutup — tersedia sebagai rilis biner.",
+    beyondTitle:"Di Luar Kode",
+    beyondZ:"Channel horor short-form Indonesia berbasis AI — PANGGILAN KETIGA, KAMAR PALING UJUNG, YANG MENJAGA JENAZAH, ABSEN KE-14.",
+    beyondG:"Novel web orisinal yang ditulis bab demi bab — kultivasi pedang di semesta Marvel.",
+    contactTitle:"Mari Terhubung", contactDesc:"Butuh web developer, desainer UI/UX, atau mentor teknis? Saya siap berkolaborasi.",
+    copyEmail:"Salin Email", copied:"Email tersalin!",
+    cPhone:"Telepon / WhatsApp", cLoc:"Lokasi",
+    fName:"Nama", fNamePh:"Nama Anda", fEmailPh:"email@contoh.com", fMsg:"Pesan", fMsgPh:"Ceritakan ide kolaborasi Anda...", fSubmit:"Kirim Pesan",
+    footMade:"Dibuat dengan", footAnd:"dan",
+    flagNew:"Terbaru", flagClosed:"Closed Source",
+    exp: [
+      {t:"Pengembang Web", c:"Komite Rencana Tindak Lanjut (RTL)", p:"2025", d:"Divisi IT — mengembangkan dan memelihara situs web komite dan sistem digital sebagai sukarelawan."},
+      {t:"Freelance Web Developer", c:"Layanan Undangan Digital", p:"2022 — Sekarang", d:"Mengembangkan situs web modern dan responsif untuk layanan undangan digital."},
+      {t:"Freelance Desainer Grafis", c:"Proyek Desain UI/UX", p:"2021 — Sekarang", d:"Menciptakan antarmuka pengguna dan desain pengalaman pengguna untuk berbagai klien."},
+      {t:"Instruktur Pemrograman", c:"Program Sukarelawan Komunitas", p:"2021 — 2022", d:"Mengajar dasar-dasar pemrograman kepada pemuda di komunitas lokal."},
+      {t:"Magang Software Development", c:"PT. Jerbee Indonesia", p:"2021", d:"Memperoleh pengalaman langsung dalam pengembangan perangkat lunak dan kolaborasi proyek."}
+    ],
+    edu: [
+      {s:"Universitas Nusa Putra", d:"S1 Sistem Informasi", p:"2024 — Sekarang", st:"Sedang Berkuliah"},
+      {s:"Universitas Nusa Putra", d:"S1 Desain Komunikasi Visual", p:"2022 — 2023", st:"Pindah Jurusan"},
+      {s:"SMK Negeri 2 Kota Sukabumi", d:"Rekayasa Perangkat Lunak", p:"2018 — 2021", st:"Lulus"}
+    ]
+  },
+  en: {
+    navAbout:"About", navExp:"Experience", navProj:"Projects", navContact:"Contact",
+    greeting:"Hello, I'm M. Z. Haikal Hamdani",
+    headline:"Web Developer &", headlineHi:"Creative Technologist.",
+    heroDesc:"From Information Systems student to creating digital solutions — web, Android, and desktop. I blend technology and creativity to solve real-world problems.",
+    ctaProject:"View Work", ctaContact:"Contact Me",
+    statExp:"Years Journey", statProj:"Diverse Projects", statApps:"Apps Released",
+    aboutTitle:"About Me",
+    aboutStory:'My journey began at <strong>SMK Negeri 2 Kota Sukabumi</strong>, discovering a love for digital solutions. From freelancing to instructing, I am driven by the intersection of tech and creativity. Currently studying <strong>Information Systems at Universitas Nusa Putra</strong> — while building Android & desktop apps and shipping them through CI/CD.',
+    skillCore:"Core", skillCreative:"Creative", skillTech:"Technical",
+    skUx:"UI/UX Design", skPack:"Product Packaging", skArt:"Digital Art", skVideo:"AI Video & Animation",
+    skMod:"Game Modding", skAsm:"Assembly Language",
+    expTitle:"Professional Experience", eduTitle:"Education", present:"Present",
+    projTitle:"Projects", projSub:"The two newest apps lead the grid — the rest are web works for clients, communities, and classes.",
+    viewAll:"View My GitHub →", visit:"Visit →", repo:"GitHub Repo →", closedNote:"Closed source — shipped as binary releases.",
+    beyondTitle:"Beyond Code",
+    beyondZ:"Indonesian AI horror short-form channel — PANGGILAN KETIGA, KAMAR PALING UJUNG, YANG MENJAGA JENAZAH, ABSEN KE-14.",
+    beyondG:"An original web novel, written chapter by chapter — sword cultivation inside the Marvel universe.",
+    contactTitle:"Let's Connect", contactDesc:"Need a web developer, UI/UX designer, or technical mentor? I'm ready to collaborate.",
+    copyEmail:"Copy Email", copied:"Email copied!",
+    cPhone:"Phone / WhatsApp", cLoc:"Location",
+    fName:"Name", fNamePh:"Your Name", fEmailPh:"email@example.com", fMsg:"Message", fMsgPh:"Tell me about your collaboration idea...", fSubmit:"Send Message",
+    footMade:"Made with", footAnd:"and",
+    flagNew:"Latest", flagClosed:"Closed Source",
+    exp: [
+      {t:"Web Developer", c:"RTL Committee", p:"2025", d:"IT Division — developing and maintaining committee websites and digital systems as a volunteer."},
+      {t:"Freelance Web Developer", c:"Digital Invitation Services", p:"2022 — Present", d:"Developing modern and responsive websites for digital invitation services."},
+      {t:"Freelance Graphic Designer", c:"UI/UX Design Projects", p:"2021 — Present", d:"Creating user interfaces and user experience designs for various clients."},
+      {t:"Programming Instructor", c:"Community Volunteer Program", p:"2021 — 2022", d:"Teaching programming fundamentals to youth in the local community."},
+      {t:"Software Development Intern", c:"PT. Jerbee Indonesia", p:"2021", d:"Gained hands-on experience in software development and project collaboration."}
+    ],
+    edu: [
+      {s:"Universitas Nusa Putra", d:"Bachelor of Information Systems", p:"2024 — Present", st:"Active Student"},
+      {s:"Universitas Nusa Putra", d:"Bachelor of Visual Communication Design", p:"2022 — 2023", st:"Transferred"},
+      {s:"SMK Negeri 2 Kota Sukabumi", d:"Software Engineering", p:"2018 — 2021", st:"Graduated"}
+    ]
+  }
+};
+
+const PROJECTS = [
+  { featured:true, flag:"new", cover:"Kotlin · Jetpack Compose · Android", link:"https://github.com/ZephyrGraphic/muse-nexus", linkKey:"repo",
+    title:"Muse Nexus",
+    id:"Orchestrator multi-akun AI untuk Android: profil WebView terisolasi per akun, group chat broadcast / relay / pool, kunci biometrik, dan rilis bertanda tangan via GitHub Actions.",
+    en:"Multi-account AI orchestrator for Android: isolated WebView profiles per account, group chat with broadcast / relay / pool modes, biometric lock, and signed releases via GitHub Actions.",
+    tags:["Kotlin","Jetpack Compose","Android"] },
+  { featured:true, flag:"closed", cover:"Tauri 2 · Rust · TypeScript", link:null, linkKey:"closedNote",
+    title:"WEMAC — WE Manage ACcount",
+    id:"Pengelola multi-akun AI untuk Android & Windows: sesi terisolasi (DeepSeek, Muse), obrolan grup fail-closed, backup terenkripsi, sinkronisasi WebDAV, dan auto-update terverifikasi hash.",
+    en:"Multi-account AI manager for Android & Windows: isolated sessions (DeepSeek, Muse), fail-closed group chat, encrypted backups, WebDAV sync, and hash-verified auto-update.",
+    tags:["Tauri 2","Rust","TypeScript"] },
+  { img:V+"/project-se-k1.png", link:"https://se-k1-gaming.vercel.app/", title:"SE K1 Gaming",
+    id:"Platform gaming atau komunitas interaktif.", en:"Gaming platform or interactive community site.", tags:["Next.js","Gaming","Community"] },
+  { img:V+"/project-sakinah.png", link:"https://sakinah-jontor-food.vercel.app/", title:"Sakinah Jontor Food",
+    id:"Platform e-commerce atau katalog kuliner.", en:"E-commerce platform or culinary catalog.", tags:["E-commerce","Food","Catalog"] },
+  { img:V+"/project-qodimatur.png", link:"https://qodimatur-rofiah-portfolio.vercel.app/", title:"Qodimatur Rofiah",
+    id:"Website portofolio untuk Pendidik & Mahasiswa.", en:"Portfolio website for Educator & Student.", tags:["Next.js","Portfolio","Education"] },
+  { img:V+"/project-wedding-indri.png", link:"https://indri-luthfi-wedding.vercel.app/", title:"The Wedding of Indri & Luthfi",
+    id:"Undangan digital premium dengan fitur Mobile View & PWA Ready.", en:"Premium digital invitation featuring Mobile View & PWA Ready.", tags:["Next.js","PWA","Mobile First","Wedding"] },
+  { img:V+"/project-tasyakuran-indri.png", link:"https://tasyakuran-indri-luthfi.vercel.app/", title:"Tasyakuran Indri & Luthfi",
+    id:"Website acara Ngunduh Mantu dengan RSVP & Galeri interaktif.", en:"Ngunduh Mantu event website with RSVP & Interactive Gallery.", tags:["Next.js","PWA","Mobile First","Event"] },
+  { img:V+"/project-sakinah-grafika.png", link:"https://e-sakinah-grafika.vercel.app/", title:"Sakinah Grafika",
+    id:"Solusi Cetak & Desain Profesional.", en:"Professional Printing & Design Solutions.", tags:["Next.js","Printing","Service","Business"] },
+  { img:V+"/project-seblak.png", link:"https://warung-seblak.vercel.app/", title:"Seblak Teh Imas",
+    id:"Landing Page Cafe Seblak Premium.", en:"Premium Seblak Cafe Landing Page.", tags:["Next.js","Culinary","Landing Page"] },
+  { img:V+"/project-idul-adha.png", link:"https://eid-adha-si24f-mu.vercel.app/", title:"Selamat Hari Raya Idul Adha",
+    id:"Kartu ucapan digital & galeri kelas SI24F.", en:"Digital greeting card & gallery for class SI24F.", tags:["Next.js","Event","Gallery","Greeting"] },
+  { img:V+"/project-trilogy.png", link:"https://trilogy-npu-blog.vercel.app/", title:"Trilogy Nusa Putra Blog",
+    id:"Blog cerita inspiratif mahasiswa Nusa Putra.", en:"Inspirational student story blog.", tags:["Next.js","Blog","Education","Storytelling"] },
+  { img:V+"/project-yohani.png", link:"https://yohani-ade-fadila.vercel.app/", title:"Yohani Ade Fadila",
+    id:"Desainer Grafis Profesional & Administrator.", en:"Professional Graphic Designer & Administrator.", tags:["Next.js","Portfolio","Design","Admin"] },
+  { img:V+"/project-akuntansi.png", link:"https://startup-akuntansi-pro.vercel.app/", title:"Startup Akuntansi Pro",
+    id:"Dashboard Akuntansi & Manajemen Keuangan SaaS.", en:"Accounting Dashboard & Financial Management SaaS.", tags:["Next.js","SaaS","Finance","Dashboard"] },
+  { img:V+"/project-kas.png", link:"https://aplikasi-kas-si24f.vercel.app/", title:"Aplikasi Kas SI24F",
+    id:"Manajemen Kas Kelas & Transparansi Keuangan.", en:"Class Cash Management & Financial Transparency.", tags:["Next.js","Finance","Class Management"] },
+  { img:V+"/project-psdm.png", link:"https://portal-psdm-hmsi.vercel.app/", title:"Portal PSDM HMSI",
+    id:"Pengembangan Sumber Daya Mahasiswa HMSI.", en:"Student Resource Development Portal for HMSI.", tags:["Next.js","Organization","Portal"] },
+  { img:V+"/project-zepwed.png", link:"https://zepwed-diginvitation.vercel.app/", title:"ZepWed Digital Invitation",
+    id:"Platform Undangan Digital Premium.", en:"Premium Digital Invitation Platform.", tags:["Next.js","SaaS","Wedding","Platform"] }
+];
+
+let lang = "id";
+function renderDynamic(){
+  const t = T[lang];
+  document.getElementById("expList").innerHTML = t.exp.map(e =>
+    `<div class="t-item"><h3>${e.t}</h3><div class="co">${e.c}</div><div class="period">${e.p}</div><p>${e.d}</p></div>`).join("");
+  document.getElementById("eduList").innerHTML = t.edu.map(e =>
+    `<div class="edu-card reveal in"><h3>${e.s}</h3><p class="deg">${e.d} · ${e.p}</p><span class="st">${e.st}</span></div>`).join("");
+  document.getElementById("projGrid").innerHTML = PROJECTS.map(p => {
+    const flag = p.flag ? `<span class="flag ${p.flag==="new"?"flag-new":"flag-closed"}">${p.flag==="new"?t.flagNew:t.flagClosed}</span>` : "";
+    const go = p.link ? `<a class="go" href="${p.link}" target="_blank" rel="noopener">${p.linkKey==="repo"?t.repo:t.visit}</a>`
+                       : `<span class="go" style="color:var(--muted)">${t.closedNote}</span>`;
+    const shot = p.cover
+      ? `<div class="shot cover"><div class="cover-inner"><b>${p.title}</b><span>${p.cover}</span></div></div>`
+      : `<div class="shot"><img src="${p.img}" alt="${p.title}" loading="lazy" /></div>`;
+    return `<article class="proj reveal in${p.featured?" featured":""}">
+      ${shot}
+      <div class="body">${flag}<h3>${p.title}</h3><p>${lang==="id"?p.id:p.en}</p>
+      <div class="tags">${p.tags.map(x=>`<span>${x}</span>`).join("")}</div>${go}</div></article>`;
+  }).join("");
+}
+function applyLang(){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (t[k] !== undefined) el.innerHTML = t[k];
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+    const k = el.getAttribute("data-i18n-ph");
+    if (t[k] !== undefined) el.placeholder = t[k];
+  });
+  document.getElementById("langBtn").textContent = lang === "id" ? "EN" : "ID";
+  renderDynamic();
+}
+document.getElementById("langBtn").addEventListener("click", () => { lang = lang === "id" ? "en" : "id"; applyLang(); });
+
+const themeBtn = document.getElementById("themeBtn");
+function setThemeIcon(){ themeBtn.textContent = document.documentElement.classList.contains("dark") ? "☀️" : "🌙"; }
+themeBtn.addEventListener("click", () => {
+  document.documentElement.classList.toggle("dark");
+  try{ localStorage.setItem("theme", document.documentElement.classList.contains("dark") ? "dark" : "light"); }catch(e){}
+  setThemeIcon();
+});
+try{ if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark"); }catch(e){}
+setThemeIcon();
+
+const nav = document.getElementById("nav");
+addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 24), {passive:true});
+nav.classList.add("glass");
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  const btn = document.getElementById("copyBtn");
+  try{ await navigator.clipboard.writeText(document.getElementById("emailText").textContent.trim()); }catch(e){}
+  const old = btn.textContent; btn.textContent = T[lang].copied;
+  setTimeout(() => btn.textContent = old, 1800);
+});
+
+document.getElementById("cForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const n = document.getElementById("fName").value, em = document.getElementById("fEmail").value, m = document.getElementById("fMsg").value;
+  const subject = encodeURIComponent("Kolaborasi — " + n);
+  const body = encodeURIComponent(m + "\n\n— " + n + " (" + em + ")");
+  location.href = "mailto:fenrisulfr696@gmail.com?subject=" + subject + "&body=" + body;
+});
+
+applyLang();
+</script>
 </body>
 </html>
